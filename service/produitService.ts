@@ -53,5 +53,52 @@ export async function getProductById(id: number) {
     return db.getFirstAsync("SELECT * FROM produits WHERE id=?", [id]);
 }
 
-                             
 
+
+export async function getFilteredApprovisionnements(
+  categorieId?: number, 
+  dateDebut?: string, 
+  dateFin?: string,
+  ordre: 'DESC' | 'ASC' = 'DESC'
+) {
+  const db = await getDb();
+  let query = `
+    SELECT a.*, p.name as produit_nom 
+    FROM approvisionnements a 
+    JOIN produits p ON a.produit_id = p.id 
+    WHERE 1=1
+  `;
+  const params: any[] = [];
+
+  if (categorieId) {
+    query += ` AND p.categorie_id = ?`;
+    params.push(categorieId);
+  }
+
+  // On s'assure que les dates sont filtrées correctement
+  if (dateDebut && dateFin) {
+    query += ` AND a.date_achat BETWEEN ? AND ?`;
+    params.push(dateDebut, dateFin);
+  }
+
+  query += ` ORDER BY a.id ${ordre}`;
+  
+  return db.getAllAsync(query, params);
+}
+
+// MODIFIE AUSSI TA FONCTION D'AJOUT POUR UTILISER LE FORMAT ISO
+export async function addApprovisionnement(produitId: number, quantite: number, total: number) {
+    const db = await getDb();
+    // Utilise ISO String (AAAA-MM-JJ) pour la base de données
+    const dateISO = new Date().toISOString().split('T')[0]; 
+
+    await db.runAsync(
+        "INSERT INTO approvisionnements (produit_id, quantite, total, date_achat) VALUES (?, ?, ?, ?)",
+        [produitId, quantite, total, dateISO]
+    );
+
+    return await db.runAsync(
+        "UPDATE produits SET quantite = quantite + ? WHERE id = ?",
+        [quantite, produitId]
+    );
+}

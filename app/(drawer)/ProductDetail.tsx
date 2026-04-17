@@ -132,7 +132,9 @@ const ProductDetail = () => {
               <Text className="ml-2 text-lg font-bold text-white">Vendre ce produit</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity className="flex-row items-center justify-center p-4 bg-white border border-gray-200 rounded-xl">
+            <TouchableOpacity 
+            onPress={() => router.push({ pathname: "/AddStock", params: { id: product.id } })}
+            className="flex-row items-center justify-center p-4 bg-white border border-gray-200 rounded-xl">
               <Ionicons name="refresh-outline" size={22} color="#4b5563" />
               <Text className="ml-2 font-bold text-gray-600">Réapprovisionner</Text>
             </TouchableOpacity>
