@@ -38,7 +38,7 @@ export default function DrawerLayout() {
           <DrawerItem
             label="Historique des ventes"
             labelStyle={{ color: '#fff' }}
-            onPress={() => router.push("/(drawer)/HistoriqueVente")}
+            onPress={() => router.push("/(drawer)/SalesHistory")}
             icon={({ size }) => <Ionicons name="layers-outline" color="#ffd33d" size={size} />}
           />
         </DrawerContentScrollView>
@@ -46,7 +46,7 @@ export default function DrawerLayout() {
     >
       <Drawer.Screen name="(tabs)" options={{ title: "Dashboard", headerShown: false }} />
       <Drawer.Screen name="HistoriqueAchat" options={{ title: "Historique Achat" }} />
-      <Drawer.Screen name="HistoriqueVente" options={{ title: "Historique Vente" }} />
+      <Drawer.Screen name="SalesHistory" options={{ title: "salesHistory" }} />
     </Drawer>
   );
 }

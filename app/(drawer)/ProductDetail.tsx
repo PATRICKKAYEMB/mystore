@@ -127,7 +127,7 @@ const ProductDetail = () => {
 
           {/* ACTIONS */}
           <View className="gap-y-3">
-            <TouchableOpacity className="flex-row items-center justify-center p-4 bg-green-600 shadow-lg rounded-xl shadow-green-200">
+            <TouchableOpacity onPress={()=>router.push({pathname:"/SellProduct", params:{id:product.id}})} className="flex-row items-center justify-center p-4 bg-green-600 shadow-lg rounded-xl shadow-green-200">
               <Ionicons name="cart-outline" size={22} color="white" />
               <Text className="ml-2 text-lg font-bold text-white">Vendre ce produit</Text>
             </TouchableOpacity>

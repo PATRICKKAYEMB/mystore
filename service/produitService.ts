@@ -102,3 +102,53 @@ export async function addApprovisionnement(produitId: number, quantite: number, 
         [quantite, produitId]
     );
 }
+
+
+
+
+
+
+
+
+
+// Fonction pour enregistrer une vente
+export async function addVente(produitId: number, quantite: number, prixApplique: number) {
+    const db = await getDb();
+    const dateISO = new Date().toISOString().split('T')[0];
+    const total = quantite * prixApplique;
+
+    await db.runAsync(
+        "INSERT INTO ventes (produit_id, quantite, total, date_vente) VALUES (?, ?, ?, ?)",
+        [produitId, quantite, total, dateISO]
+    );
+
+    return await db.runAsync(
+        "UPDATE produits SET quantite = quantite - ? WHERE id = ?",
+        [quantite, produitId]
+    );
+}
+
+// Nouvelle fonction organisée pour récupérer les ventes filtrées
+export async function getFilteredSales(
+    startDate: string, 
+    endDate: string, 
+    categorieId?: number | null, 
+    order: 'DESC' | 'ASC' = 'DESC'
+) {
+    const db = await getDb();
+    let query = `
+        SELECT v.*, p.name as product_name 
+        FROM ventes v 
+        JOIN produits p ON v.produit_id = p.id 
+        WHERE v.date_vente BETWEEN ? AND ?
+    `;
+    const params: any[] = [startDate, endDate];
+
+    if (categorieId) {
+        query += ` AND p.categorie_id = ?`;
+        params.push(categorieId);
+    }
+
+    query += ` ORDER BY v.id ${order}`;
+    return db.getAllAsync(query, params);
+}
